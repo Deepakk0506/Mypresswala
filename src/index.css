@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 207 52% 95%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 210 100% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 288 33% 96%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 207 52% 95%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 210 100% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 7%;
+    --input: 240 5.9% 90%;
+    --ring: 210 100% 40%;
+    --radius: 1.75rem;
+    
+    /* Custom colors - matching logo */
+    --sky-blue: #EAF3FA;
+    --lavender: #F7F0FA;
+    --logo-blue: #0066CC;
+    --logo-red: #E53935;
+    --logo-green: #4CAF50;
+    --logo-yellow: #FFB300;
+    --text-primary: #111111;
+    --text-secondary: #6B6B6B;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#EAF3FA] text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    line-height: 1.05;
+  }
+}
+
+@layer components {
+  .pill-button {
+    @apply inline-flex items-center justify-center px-7 py-3.5 bg-[#0066CC] text-white rounded-full font-medium transition-all duration-300 hover:bg-[#0052A3] hover:scale-105 hover:shadow-lg;
+  }
+  
+  .outline-circle {
+    @apply absolute border-2 border-[#0066CC] rounded-full pointer-events-none;
+  }
+  
+  .card-white {
+    @apply bg-white rounded-[30px] shadow-[0_18px_40px_rgba(0,0,0,0.08)];
+  }
+  
+  .section-padding {
+    @apply px-[6vw] py-[10vh];
+  }
+  
+  .eyebrow-pill {
+    @apply inline-block px-4 py-1.5 bg-[#0066CC]/10 text-[#0066CC] text-sm font-semibold uppercase tracking-wider rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EAF3FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0066CC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0052A3;
+}
+
+/* Animation keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
